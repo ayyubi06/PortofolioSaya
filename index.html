@@ -1,0 +1,281 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+
+// Konfigurasi Animasi Aura (Fluid & Slow: 1.2s - 1.5s)
+const auraTransition = {
+  duration: 1.4,
+  ease: [0.22, 1, 0.36, 1], // Smooth quintessential luxury easing
+};
+
+const auraFadeInUp = {
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+  transition: auraTransition,
+};
+
+const Portfolio = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const targetRef = useRef(null);
+  const { scrollYProgress } = useScroll();
+  
+  // Parallax effect untuk hero image
+  const y = useTransform(scrollYProgress, [0, 1], [0, -200]);
+
+  return (
+    <div className="min-h-screen bg-[#0a0a0b] text-[#f5f5f0] font-light selection:bg-[#c5a358] selection:text-white">
+      {/* Immersive Font Styles (Load Serif & Sans) */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@200;300;400&display=swap');
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+      `}</style>
+
+      {/* 5. Minimalist Menu (Hamburger) */}
+      <nav className="fixed top-0 w-full z-50 px-8 py-8 flex justify-between items-center mix-blend-difference">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={auraTransition}
+          className="text-lg tracking-[0.3em] uppercase font-sans font-light"
+        >
+          Aura
+        </motion.div>
+        <button 
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="group flex flex-col gap-2 items-end"
+        >
+          <div className={`h-[1px] bg-white transition-all duration-500 ${menuOpen ? 'w-8 rotate-45 translate-y-2' : 'w-8'}`} />
+          <div className={`h-[1px] bg-white transition-all duration-500 ${menuOpen ? 'w-0 opacity-0' : 'w-5'}`} />
+          <div className={`h-[1px] bg-white transition-all duration-500 ${menuOpen ? 'w-8 -rotate-45 -translate-y-[6px]' : 'w-8'}`} />
+        </button>
+      </nav>
+
+      {/* Overlay Menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-[#0a0a0b] flex items-center justify-center"
+          >
+            <div className="text-center space-y-8">
+              {['Home', 'The Lens', 'The Code', 'Contact'].map((item, i) => (
+                <motion.a
+                  key={item}
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.1, ...auraTransition }}
+                  href={`#${item.toLowerCase().replace(' ', '-')}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="block text-5xl font-serif italic hover:text-[#c5a358] transition-colors"
+                >
+                  {item}
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 2. Immersive Hero Section */}
+      <section id="home" className="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        <motion.div style={{ y }} className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <img 
+            src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2000" 
+            alt="Hero Background" 
+            className="w-full h-full object-cover scale-110"
+          />
+        </motion.div>
+        <div className="relative z-20 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...auraTransition, delay: 0.5 }}
+            className="text-6xl md:text-9xl font-serif italic"
+          >
+            Aesthetic Clarity
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...auraTransition, delay: 1 }}
+            className="mt-6 text-sm tracking-[0.4em] uppercase font-sans text-[#c5a358]"
+          >
+            Photographer & Web Developer
+          </motion.p>
+        </div>
+      </section>
+
+      {/* 2. Service Split - The Lens vs The Code */}
+      <main className="relative z-30">
+        
+        {/* The Lens (Photography) */}
+        <section id="the-lens" className="py-40 px-8 md:px-24">
+          <motion.div 
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            className="max-w-6xl mx-auto"
+          >
+            <motion.div variants={auraFadeInUp} className="flex items-center gap-8 mb-20">
+              <h2 className="text-8xl md:text-[12rem] font-serif italic opacity-10">01</h2>
+              <div className="h-[1px] flex-grow bg-white/10" />
+              <h3 className="text-2xl font-serif tracking-widest uppercase">The Lens</h3>
+            </motion.div>
+
+            {/* Gallery Ritual (Varied sizes) */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+              <motion.div 
+                variants={auraFadeInUp}
+                className="md:col-span-7 aspect-[4/5] overflow-hidden group"
+              >
+                <img 
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000" 
+                  className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105"
+                  alt="Portrait Photography"
+                />
+              </motion.div>
+              <motion.div 
+                variants={auraFadeInUp}
+                className="md:col-span-5 space-y-12"
+              >
+                <p className="font-serif text-3xl italic leading-relaxed text-[#d1d1ca]">
+                  "Menangkap esensi manusia dalam momen yang paling murni dan tak terduga."
+                </p>
+                <div className="text-xs tracking-[0.2em] font-sans text-[#888]">
+                  PORTRAIT / EDITORIAL / DOCUMENTARY
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* The Code (Web Dev) - Contextual background change simulated with dark blue */}
+        <section id="the-code" className="py-40 px-8 md:px-24 bg-[#0d0d12] transition-colors duration-1000">
+          <motion.div 
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            className="max-w-6xl mx-auto"
+          >
+            <motion.div variants={auraFadeInUp} className="flex items-center gap-8 mb-20 flex-row-reverse">
+              <h2 className="text-8xl md:text-[12rem] font-serif italic opacity-10">02</h2>
+              <div className="h-[1px] flex-grow bg-white/10" />
+              <h3 className="text-2xl font-serif tracking-widest uppercase">Preview</h3>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-24">
+              {[
+                { title: "Acara dan Kegiatan", role: "Wisuda", img: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=1000" },
+                { title: "Jepret Alam", role: "Nature", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000" }
+              ].map((project, i) => (
+                <motion.div 
+                  key={i}
+                  variants={auraFadeInUp}
+                  className="group"
+                >
+                  <div className="aspect-video overflow-hidden mb-8 relative">
+                    <img 
+                      src={project.img} 
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-all duration-[1.5s] group-hover:scale-110 group-hover:blur-[2px]"
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-center justify-center">
+                      <span className="text-sm tracking-[0.3em] uppercase">Lihat Detail</span>
+                    </div>
+                  </div>
+                  <h4 className="text-2xl font-serif italic">{project.title}</h4>
+                  <p className="text-[10px] tracking-[0.2em] uppercase text-[#c5a358] mt-2">{project.role}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </section>
+
+        {/* About Section - Floating Style */}
+        <section className="py-60 px-8">
+          <motion.div 
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <motion.p variants={auraFadeInUp} className="text-3xl md:text-5xl font-serif italic leading-snug">
+              Kami percaya bahwa teknologi yang canggih harus terasa sealami hembusan nafas, dan visual yang indah harus memiliki struktur yang kuat.
+            </motion.p>
+            <motion.div variants={auraFadeInUp} className="mt-16 inline-block w-[1px] h-32 bg-gradient-to-b from-[#c5a358] to-transparent" />
+          </motion.div>
+        </section>
+      </main>
+
+      {/* Footer Luxe */}
+      <footer id="contact" className="py-24 px-8 md:px-24 border-t border-white/5 bg-[#050506]">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
+          <div>
+            <h2 className="text-4xl font-serif italic mb-8"> Mari mulai sesuatu dengan kami.</h2>
+            <p className="font-sans text-[#888] leading-loose max-w-sm mb-12">
+              Abadikan moment bersama orang terdekat kita
+            </p>
+            <a href="mailto:hello@aura-portfolio.com" className="text-xl border-b border-[#c5a358] pb-2 hover:text-[#c5a358] transition-colors">
+              azkalazkia004@gmail.com
+            </a>
+          </div>
+          <div className="flex flex-col justify-end items-start md:items-end space-y-4 font-sans text-[10px] tracking-[0.3em] uppercase text-[#444]">
+            <a href="#" className="hover:text-white transition-colors">Instagram</a>
+            <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+            <a href="#" className="hover:text-white transition-colors">tiktok</a>
+            <p className="mt-12 opacity-50">&copy; 2024 azkyaaa_10</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Custom Aura Cursor */}
+      <AuraCursor />
+    </div>
+  );
+};
+
+const AuraCursor = () => {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const move = (e) => setPos({ x: e.clientX, y: e.clientY });
+    const press = () => setActive(true);
+    const release = () => setActive(false);
+    
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mousedown', press);
+    window.addEventListener('mouseup', release);
+    
+    return () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mousedown', press);
+      window.removeEventListener('mouseup', release);
+    };
+  }, []);
+
+  return (
+    <motion.div 
+      className="fixed top-0 left-0 w-12 h-12 border border-[#c5a358]/30 rounded-full pointer-events-none z-[100] mix-blend-screen flex items-center justify-center"
+      animate={{ 
+        x: pos.x - 24, 
+        y: pos.y - 24,
+        scale: active ? 0.8 : 1,
+        borderColor: active ? "rgba(197, 163, 88, 1)" : "rgba(197, 163, 88, 0.3)"
+      }}
+      transition={{ type: 'spring', damping: 40, stiffness: 250, mass: 0.8 }}
+    >
+      <div className="w-1 h-1 bg-[#c5a358] rounded-full" />
+    </motion.div>
+  );
+};
+
+export default App;
+
+function App() {
+  return <Portfolio />;
+}
