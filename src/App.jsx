@@ -8,9 +8,10 @@ import { Footer } from './components/Footer';
 import { AuraCursor } from './components/AuraCursor';
 
 const Portfolio = () => {
+    // console.log("render app");
     return (
         <div className="min-h-screen bg-[#0a0a0b] text-[#f5f5f0] font-light selection:bg-[#c5a358] selection:text-white">
-            {/* Immersive Font Styles (Cormorant Garamond & Inter) */}
+            {/* font estetik */}
             <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@200;300;400&display=swap');
         .font-serif { font-family: 'Cormorant Garamond', serif; }

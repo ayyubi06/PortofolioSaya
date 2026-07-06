@@ -11,7 +11,7 @@ export const Hero = () => {
             <motion.div style={{ y: yParallax }} className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-black/40 z-10" />
                 <img
-                    src="/bg-new.jpeg"
+                    src="/hero-bg.jpg"
                     alt="Latar Belakang Estetik"
                     className="w-full h-full object-cover object-[80%_20%] scale-110"
                 />
